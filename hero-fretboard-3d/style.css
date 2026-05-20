@@ -1,0 +1,78 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d0a08;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #a8a29e;
+}
+
+#app {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hud-top {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #78716c;
+}
+
+.hud-top .brand {
+  color: #f5f5f4;
+  font-weight: 600;
+}
+
+.hud-top .ver {
+  color: #f59e0b;
+  border-left: 1px solid #292524;
+  padding-left: 10px;
+  margin-left: 4px;
+}
+
+.hud-top .dot {
+  color: #44403c;
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 18px;
+  left: 22px;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #57534e;
+}
+
+.hud-bottom .sep {
+  color: #292524;
+}
+
+.hud-bottom kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid #292524;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 9px;
+  color: #a8a29e;
+  background: #0f0c0a;
+  letter-spacing: 0;
+}

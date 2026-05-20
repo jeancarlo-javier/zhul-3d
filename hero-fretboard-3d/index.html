@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuralFret · Hero Fretboard 3D · v0.1</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.169.0",
+      "three/addons/": "https://esm.sh/three@0.169.0/examples/jsm/",
+      "lil-gui": "https://esm.sh/lil-gui@0.19"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="hud-top">
+    <span class="brand">AuralFret</span>
+    <span class="dot">·</span>
+    <span>Hero 3D Sandbox</span>
+    <span class="ver">v0.11 · checkpoint (tapered head + subtle logo)</span>
+  </div>
+
+  <div class="hud-bottom">
+    <span>drag · orbit</span>
+    <span class="sep">·</span>
+    <span>scroll · zoom</span>
+    <span class="sep">·</span>
+    <span>right-drag · pan</span>
+    <span class="sep">·</span>
+    <span>press <kbd>W</kbd> · wireframe</span>
+    <span class="sep">·</span>
+    <span>press <kbd>R</kbd> · reset view</span>
+    <span class="sep">·</span>
+    <span>press <kbd>H</kbd> · hide panel</span>
+  </div>
+
+  <canvas id="app"></canvas>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
