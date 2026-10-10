@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import GUI from 'lil-gui'
 
 // ────────────────────────────────────────────────────────────
@@ -82,6 +83,10 @@ const state = {
   headstockLogoScale: 0.46,     // fraction of available headstock area
   headstockLogoYLift: 0.012,    // raise above top face to avoid z-fighting
 
+  // Rendering
+  envIntensity: 0.35,           // PBR environment reflection strength
+  toneMappingExposure: 1.0,     // ACES filmic exposure
+
   // Visibility
   showFingerboard: true,
   showNeckBack: true,
@@ -91,7 +96,7 @@ const state = {
     camera.position.copy(DEFAULT_CAMERA_POS)
     controls.target.copy(DEFAULT_TARGET)
   },
-  resetDefaults: () => { Object.assign(state, defaultsSnapshot); rebuildAll(); refreshGUI() }
+  resetDefaults: () => { Object.assign(state, defaultsSnapshot); applyRendering(); rebuildAll(); refreshGUI() }
 }
 
 const FRET_DOTS_SINGLE = [3, 5, 7, 9, 15, 17, 19, 21]
@@ -111,9 +116,23 @@ renderer.setClearColor(COLORS.background)
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.PCFSoftShadowMap
 renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = state.toneMappingExposure
 
 const scene = new THREE.Scene()
 scene.fog = new THREE.Fog(COLORS.background, 80, 220)
+
+// PBR environment — RoomEnvironment baked through PMREMGenerator gives metals
+// something to reflect. Intensity is subtle by default so the dark mood holds.
+const pmrem = new THREE.PMREMGenerator(renderer)
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+pmrem.dispose()
+
+function applyRendering() {
+  scene.environmentIntensity = state.envIntensity
+  renderer.toneMappingExposure = state.toneMappingExposure
+}
+applyRendering()
 
 const camera = new THREE.PerspectiveCamera(28, window.innerWidth / window.innerHeight, 0.5, 500)
 const DEFAULT_CAMERA_POS = new THREE.Vector3(28, 22, 42)
@@ -651,6 +670,12 @@ fHead.add(state, 'showHeadstockLogo').name('logo · show').onChange(rebuildAll)
 fHead.add(state, 'headstockLogoOpacity', 0, 1, 0.02).name('logo · opacity').onChange(rebuildAll)
 fHead.add(state, 'headstockLogoScale', 0.1, 1.5, 0.01).name('logo · scale').onChange(rebuildAll)
 fHead.add(state, 'headstockLogoYLift', 0, 0.1, 0.001).name('logo · lift').onChange(rebuildAll)
+
+const fRender = gui.addFolder('Rendering')
+fRender.add(state, 'envIntensity', 0, 2, 0.01).name('env intensity')
+  .onChange(v => { scene.environmentIntensity = v })
+fRender.add(state, 'toneMappingExposure', 0, 2, 0.01).name('exposure')
+  .onChange(v => { renderer.toneMappingExposure = v })
 
 const fParts = gui.addFolder('Visibility')
 fParts.add(state, 'showFingerboard').onChange(rebuildAll)
